@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Color */
+    --ink: #1a130f;
+    --ink-soft: #241a13;
+    --ink-line: #3a2c22;
+    --brand-red: #b11e1e;
+    --brand-red-deep: #7c1414;
+    --parchment: #f5efe2;
+    --parchment-dim: #ece3d0;
+    --brass: #a9834b;
+    --text-ink: #241b15;
+    --text-muted: #6b5f4f;
+    --text-on-ink: #efe6d8;
+    --text-on-ink-muted: #b6a58e;
+
+    /* Type */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Layout */
+    --radius: 4px;
+    --card-max: 30rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--text-on-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ==========================================================================
+   Page shell — split layout: identity panel + form panel
+   ========================================================================== */
+
+.shell {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    overflow: hidden;
+}
+
+@media (max-width: 860px) {
+    .shell {
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        overflow: visible;
+    }
+}
+
+/* Left identity panel */
+.identity {
+    background: var(--ink);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(126, 78, 0, 0.584), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(100, 0, 0, 0.801), transparent 50%);
+    padding: 2rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--ink-line);
+    position: relative;
+}
+
+@media (max-width: 860px) {
+    .identity {
+        padding: 2.25rem 1.75rem 1.75rem;
+        border-right: none;
+        border-bottom: 1px solid var(--ink-line);
+    }
+}
+
+
+/* Shrink the overall calendar panel container width */
+.flatpickr-calendar {
+    width: 260px !important;
+}
+
+/* Adjust top header container height (month/year picker section) */
+.flatpickr-months {
+    height: 28px !important;
+}
+.flatpickr-months .flatpickr-month {
+    height: 28px !important;
+}
+.flatpickr-current-month {
+    padding-top: 2px !important;
+    font-size: 0.9rem !important;
+}
+.flatpickr-months .flatpickr-prev-month, 
+.flatpickr-months .flatpickr-next-month {
+    padding: 4px !important;
+    height: 28px !important;
+}
+
+/* Shrink the weekday header initials (Sun, Mon, Tue...) */
+span.flatpickr-weekday {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+}
+
+/* Reduce the day block bounding boxes and numbers */
+.flatpickr-innerContainer,
+.flatpickr-rwd {
+    width: 260px !important;
+}
+.flatpickr-days {
+    width: 260px !important;
+}
+.dayContainer {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+}
+.flatpickr-day {
+    max-width: 34px !important;
+    height: 34px !important;
+    line-height: 34px !important;
+    font-size: 0.8rem !important;
+    margin: 1px 0 !important;
+}
+.flatpickr-calendar {
+    background: #ffffff !important;
+    border: 1px solid #d9cfba !important;
+    box-shadow: 0 10px 25px -5px rgba(26, 19, 15, 0.15) !important;
+    border-radius: var(--radius) !important;
+    font-family: var(--font-body) !important;
+}
+
+/* Header month/year control bars */
+.flatpickr-current-month span.cur-month {
+    font-weight: 600 !important;
+    color: var(--text-ink) !important;
+}
+
+/* Highlighting the active selected date with your brand color */
+.flatpickr-day.selected, 
+.flatpickr-day.selected:hover {
+    background: var(--brand-red) !important;
+    border-color: var(--brand-red) !important;
+    color: #ffffff !important;
+}
+
+/* Visual treatment for the disabled Fridays */
+.flatpickr-day.flatpickr-disabled, 
+.flatpickr-day.flatpickr-disabled:hover {
+    color: #e2dcd0 !important;
+    background: transparent !important;
+    cursor: not-allowed !important;
+}
+
+/* Today's indicator circle */
+.flatpickr-day.today {
+    border-color: var(--brass) !important;
+}
+/* Prevent Flatpickr's dual-input elements from breaking the grid row columns */
+.field-row .flatpickr-input[type="hidden"] {
+    display: none !important;
+}
+select {
+    width: 100%;
+    padding: 0.5rem 2rem 0.5rem 0.7rem; /* Added extra padding on the right for custom arrow */
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--text-ink);
+    background: #fff;
+    border: 1px solid #d9cfba;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+    
+    /* Modern Custom Arrow Integration */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a9834b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem;
+    cursor: pointer;
+}
+.identity-top img {
+    height: 7rem;
+    width: fit-content;
+    margin-bottom: 1.1rem;
+}
+
+.identity-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 0.5rem;
+}
+
+.identity h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    margin: 0 0 0.65rem;
+    color: var(--text-on-ink);
+}
+
+.identity h1 em {
+    font-style: italic;
+    color: var(--brand-red);
+    font-weight: 500;
+}
+
+.identity p.lede {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-on-ink-muted);
+    max-width: 30ch;
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .identity p.lede { display: none; }
+}
+
+/* Stitched vertical rule — signature motif */
+.stitch-rule {
+    width: 2px;
+    flex: 1;
+    margin: 1.25rem 0;
+    max-height: 6rem;
+    background-image: repeating-linear-gradient(
+        180deg,
+        var(--ink-line) 0 10px,
+        transparent 10px 20px
+    );
+}
+
+@media (max-width: 860px) {
+    .stitch-rule { display: none; }
+}
+
+.identity-footer {
+    font-size: 0.78rem;
+    color: var(--text-on-ink-muted);
+    line-height: 1.6;
+}
+
+.identity-footer strong {
+    color: var(--text-on-ink);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   Form panel
+   ========================================================================== */
+
+.form-panel {
+    background: var(--parchment);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem 2rem;
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+.form-wrap {
+    width: 100%;
+    max-width: var(--card-max);
+}
+
+.form-wrap .eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-red);
+    margin: 0 0 0.35rem;
+}
+
+.form-wrap h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--text-ink);
+    margin: 0 0 1.1rem;
+}
+
+/* stitched horizontal divider, used between header and fields */
+.stitch-divider {
+    height: 2px;
+    margin: 0 0 1.1rem;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--brass) 0 8px,
+        transparent 8px 16px
+    );
+}
+
+/* Alerts */
+.alert {
+    font-size: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    border: 1px solid transparent;
+}
+
+.alert-error {
+    color: #8f2323;
+    background: #fbe9e7;
+    border-color: #f0c4bd;
+}
+
+.alert-success {
+    color: #3d6b34;
+    background: #ecf5e6;
+    border-color: #cde3bd;
+}
+
+/* Fields */
+.field {
+    margin-bottom: 0.85rem;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+}
+
+label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-ink);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.01em;
+}
+
+label .req {
+    color: var(--brand-red);
+    margin-left: 0.15rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--text-ink);
+    background: #fff;
+    border: 1px solid #d9cfba;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a89c85;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 3px rgba(177, 30, 30, 0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 3rem;
+}
+
+.hint {
+    font-size: 0.72rem;
+    color: var(--brand-red-deep);
+    margin-top: 0.3rem;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Submit button */
+.btn-submit {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    margin-top: 0.25rem;
+    background: var(--brand-red);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 80ms ease;
+}
+
+.btn-submit:hover {
+    background: var(--brand-red-deep);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-submit:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Confirmation page — garment tag motif
+   ========================================================================== */
+
+.confirm-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    background-image:
+       radial-gradient(circle at 85% 80%, rgba(100, 62, 0, 0.461), transparent 45%),
+        radial-gradient(circle at  15% 20%, rgba(100, 0, 0, 0.605), transparent 50%);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.confirm-mark {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    border: 2px solid var(--brand-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.confirm-mark svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    stroke: var(--brand-red);
+}
+
+.confirm-shell .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 0.6rem;
+}
+
+.confirm-shell h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    margin: 0 0 0.6rem;
+    color: var(--text-on-ink);
+}
+
+.confirm-shell p.sub {
+    color: var(--text-on-ink-muted);
+    font-size: 0.95rem;
+    max-width: 34ch;
+    margin: 0 auto 2.25rem;
+    line-height: 1.6;
+}
+
+/* the tag itself */
+.tag {
+    position: relative;
+    background: var(--parchment);
+    color: var(--text-ink);
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border-radius: 2px;
+    text-align: left;
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* stitched border, inset */
+.tag::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1.5px dashed var(--brass);
+    pointer-events: none;
+}
+
+/* punch hole */
+.tag-hole {
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--brass);
+}
+
+.tag-service {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--brand-red);
+    margin: 0.5rem 0 1.1rem;
+}
+
+.tag-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--parchment-dim);
+    font-size: 0.87rem;
+}
+
+.tag-row:first-of-type {
+    border-top: none;
+}
+
+.tag-row dt {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 0;
+}
+
+.tag-row dd {
+    color: var(--text-ink);
+    font-weight: 600;
+    margin: 0;
+    text-align: right;
+}
+
+.tag-note {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--parchment-dim);
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    margin-top: 2.25rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-ghost {
+    padding: 0.7rem 1.4rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: 1px solid var(--ink-line);
+    color: var(--text-on-ink);
+    background: transparent;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.btn-ghost:hover {
+    border-color: var(--brass);
+    background: rgba(169, 131, 75, 0.08);
+}
+
+/* ==========================================================================
+   International Telephone Input Overrides
+   ========================================================================== */
+
+.iti {
+    width: 100%;
+}
+
+.iti__country-list {
+    background: #fff !important;
+    border: 1px solid #d9cfba !important;
+    border-radius: var(--radius) !important;
+    color: var(--text-ink) !important;
+    max-width: 100% !important;
+    z-index: 100 !important;
+}
+
+.iti__selected-flag {
+    background-color: transparent !important;
+    padding-left: 0.75rem !important;
+}
+
+/* Ensure placeholder alignment stays clean with flag inside */
+input[type="tel"] {
+    padding-left: 3.25rem !important;
+}

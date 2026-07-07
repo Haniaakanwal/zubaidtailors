@@ -1,0 +1,39 @@
+# ==========================================================================
+# Zubaid Tailoring — Production Security & Routing Configuration
+# ==========================================================================
+
+# 1. Force HTTPS Encryption
+# Automatically redirects all VIP clients from http:// to the secure https://
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Hide .php Extensions from URL
+# Allows clients to see 'domain.com/index' or 'domain.com/confirmation' instead of showing raw filenames
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)$ $1.php [NC,L]
+
+# 3. Protect Sensitive Configurations
+# Explicitly blocks external web browsers from ever viewing your database credentials
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# 4. Block Directory Browsing
+# Prevents visitors from seeing a list of your files if they type a folder URL
+Options -Indexes
+
+# 5. Harden Session Cookie Security
+# Restricts session token access to prevent client-side script hijacking (XSS defense)
+<IfModule mod_php7.c>
+    php_flag session.cookie_httponly on
+    php_flag session.use_only_cookies on
+    php_value session.cookie_samesite "Strict"
+</IfModule>
+<IfModule mod_php.c>
+    php_flag session.cookie_httponly on
+    php_flag session.use_only_cookies on
+    php_value session.cookie_samesite "Strict"
+</IfModule>
